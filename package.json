@@ -1,0 +1,22 @@
+{
+  "name": "monorepo",
+  "private": true,
+  "workspaces": ["client", "server"],
+  "scripts": {
+    "dev": "concurrently -n server,client -c auto \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "npm -w server run start:dev",
+    "dev:client": "npm -w client run start",
+    "build": "npm -w server run build && npm -w client run build",
+    "build:server": "npm -w server run build",
+    "build:client": "npm -w client run build",
+    "start": "concurrently -n api,web -c auto \"npm -w server run start:prod\" \"npm -w client run start\"",
+    "test": "npm -w server run test && npm -w client run test",
+    "lint": "npm -w server run lint && echo \"(Angular lint: add 'lint' script in client when ready)\"",
+    "format": "npm -w server run format",
+    "clean": "rimraf node_modules && rimraf client/node_modules && rimraf server/node_modules && rimraf server/dist && rimraf client/dist"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1",
+    "rimraf": "^6.0.1"
+  }
+}

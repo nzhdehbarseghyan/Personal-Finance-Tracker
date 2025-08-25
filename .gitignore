@@ -1,0 +1,55 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# Environment files
+.env
+.env.local
+.env.production
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Angular specific (from client/.gitignore)
+client/dist/
+client/.angular/
+client/tmp/
+client/out-tsc/
+client/bazel-out/
+client/.vscode/
+
+# Miscellaneous
+/.angular/cache
+.sass-cache/
+/connect.lock
+/coverage
+/libpeerconnection.log
+testem.log
+/typings
+
+# NestJS specific
+server/dist/
+server/.env
+
+# Logs
+*.log
+logs/
+
+# Angular build artifacts
+*.js.map
+*.d.ts
+!client/src/**/*.d.ts
